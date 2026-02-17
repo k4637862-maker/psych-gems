@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Психологическое пространство</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  /* Фон */
+  background-image: url('https://avatars.mds.yandex.net/i?id=aaae9fee4733a531b3779569b2f635cadca2d707-5354312-images-thumbs&n=13');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: Arial, sans-serif;
+}
+
+/* Заголовок */
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 40px;
+  text-shadow: 1px 1px 8px rgba(0,0,0,0.3);
+}
+
+/* Сетка */
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 50px 50px;
+}
+
+/* Карточка */
+.card {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Шахматное смещение */
+.card:nth-child(odd) {
+  transform: translateY(20px);
+}
+
+/* Алмаз */
+.gem {
+  font-size: 80px;
+  cursor: pointer;
+  transition: transform 0.3s, filter 0.3s;
+}
+
+.gem:hover {
+  transform: scale(1.3);
+  filter: drop-shadow(0 0 20px #6fbfff);
+}
+
+/* Сообщение */
+.message {
+  display: none;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #000000;
+  font-size: 16px;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(5px);
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+  width: 160px;
+}
+/* Карточка */
+.card {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Алмаз */
+.gem {
+  font-size: 120px; /* было 80px, увеличили */
+  cursor: pointer;
+  transition: transform 0.3s, filter 0.3s;
+}
+
+/* Сообщение */
+.message {
+  display: none;
+  margin-top: 12px;
+  font-weight: bold;
+  color: #000000;
+  font-size: 18px; /* чуть больше текста */
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(5px);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  width: 200px; /* под размер карточки */
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">Каждый алмаз — маленькое напоминание!</div>
+<div class="board" id="board"></div>
+
+<script>
+const wishes = [
+  "Пусть день будет лёгким",
+  "День будет светлым",
+  "Каждый момент радует",
+  "Пусть мысли будут ясными",
+  "Новые идеи рядом",
+  "Лёгкость в каждом шаге",
+  "Вдохновение найдёт тебя",
+  "Маленькие радости повсюду",
+  "Пусть мир вокруг улыбается",
+  "Сегодня тоже маленький успех",
+  "Улыбка откроет новые двери",
+  "Каждое утро — новый шанс",
+  "Смелость приносит радость",
+  "Пусть светит солнце внутри тебя",
+  "Маленькие шаги ведут к большим мечтам"
+];
+
+const board = document.getElementById("board");
+
+wishes.forEach(text => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const gem = document.createElement("div");
+  gem.className = "gem";
+  gem.textContent = "💎";
+
+  const msg = document.createElement("div");
+  msg.className = "message";
+  msg.textContent = text;
+
+  gem.onclick = () => {
+    gem.style.display = "none";
+    msg.style.display = "block";
+  };
+
+  card.appendChild(gem);
+  card.appendChild(msg);
+  board.appendChild(card);
+});
+</script>
+
+</body>
+</html>
+
+
